@@ -37,11 +37,6 @@ class cvemitigate (
   include cvemitigate::cow
 
 # Reusable Commands
-  exec { 'update_initramfs':
-    command     => '/usr/sbin/update-initramfs -u -k all',
-    refreshonly => true,
-  }
-
   exec { 'reboot_sys':
     command     => 'shutdown -r +1',
     refreshonly => true,
